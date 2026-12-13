@@ -24,25 +24,36 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: flowseal/zapret-discord-youtube
-          path: .upstream
+          ref: zapret1
+          path: .upstream1
           fetch-depth: 1
-      - run: python3 sync.py .upstream | tee changes.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: flowseal/zapret-discord-youtube
+          ref: main
+          path: .upstream2
+          fetch-depth: 1
+      - name: Sync
+        shell: bash
+        run: |
+          set -o pipefail
+          { echo "[zapret1]"; python3 sync.py .upstream1 1; echo; echo "[zapret2]"; python3 sync.py .upstream2 2; } | tee changes.txt
       - name: Pull Request
         run: |
-          rm -rf .upstream
+          rm -rf .upstream1 .upstream2
           git add -A -- . ':!changes.txt'
           if git diff --cached --quiet; then
             echo "Изменений нет"
             exit 0
           fi
-          ver=$(python3 -c "import json;d=json.load(open('upstream.json'));print(d['version'] or '', d['commit'][:7])")
+          ver=$(python3 -c "import json;print(', '.join(f\"{e} {d['version'] or ''} {d['commit'][:7]}\" for e,d in (('zapret1',json.load(open('upstream.json'))),('zapret2',json.load(open('zapret2/upstream.json'))))))")
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "синхронизация с flowseal $ver"
           git push --force origin "HEAD:refs/heads/$BRANCH"
 
           {
-            echo "Автоматическая синхронизация с [flowseal/zapret-discord-youtube](https://github.com/flowseal/zapret-discord-youtube/commit/$(python3 -c "import json;print(json.load(open('upstream.json'))['commit'])")) ($ver)."
+            echo "Автоматическая синхронизация с [flowseal/zapret-discord-youtube](https://github.com/flowseal/zapret-discord-youtube) ($ver)."
             echo
             echo "**Не пропускать странное и проверить diff-ы!!**"
             echo
