@@ -1,8 +1,8 @@
 {
   "source": "https://github.com/flowseal/zapret-discord-youtube",
   "version": "2.0.0",
-  "commit": "71c60a9db0858e2f37f1667f08b2bbac9ed7e752",
-  "commitDate": "2026-12-12T05:55:04+03:00",
+  "commit": "25e5ea9d7ac0938bbfbce8e13537cb15f14d227e",
+  "commitDate": "2026-12-18T09:50:46+03:00",
   "strategies": [
     "general.zapret",
     "general (ALT).zapret",
@@ -29,5 +29,5 @@
     "general (SIMPLE FAKE ALT).zapret",
     "general (SIMPLE FAKE ALT2).zapret"
   ],
-  "lua": "693c0b612d7122e977631a7529c558bbdce55c3264779572f576c5ecefa471f5"
+  "lua": "b8381b3af73cbcbe134592bf2a923097e3696d9d4ecc215a694b43242b39b0cf"
 }
