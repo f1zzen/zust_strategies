@@ -63,7 +63,7 @@ jobs:
           } > body.md
 
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --body-file body.md
+            gh pr edit "$BRANCH" --title "Синхронизация с flowseal $ver" --body-file body.md
           else
             gh pr create --head "$BRANCH" --base main --title "Синхронизация с flowseal $ver" --body-file body.md
           fi

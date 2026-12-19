@@ -131,6 +131,11 @@ def main() -> int:
         lua_hash.update(p.name.encode() + b"\0" + data)
         if write_if_changed(dest / "lua" / p.name, data):
             changes.append(f"lua: {p.name}")
+    if lua_files:
+        for p in sorted((dest / "lua").glob("*.lua")):
+            if not (up / "lua" / p.name).exists():
+                p.unlink()
+                changes.append(f"удалён lua (нет в upstream): {p.name}")
 
     strategies = sorted(generated, key=natural_key) + custom
     write_if_changed(dest / "list", ("\n".join(strategies) + "\n").encode())
